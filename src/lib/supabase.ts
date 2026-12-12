@@ -23,32 +23,8 @@ function checkCredentials() {
   return null
 }
 
-// PDF'li sertifika tipi tanımı
-export interface CertificatePDF {
-  id: number
-  created_at: string
-  pdf_link: string
-  given: string
-  from: string
-  date: string
-  uid: string
-  cert_name: string
-}
-
-// PDF'siz sertifika tipi tanımı
-export interface Certificate {
-  id: number
-  created_at: string
-  creator: string
-  head: string
-  given: string
-  date: string
-  file_id: string
-}
-
-// Birleşik sertifika tipi
+// Birleşik sertifika tipi (eski PDF sertifikaları da 2026-10-31'de dijital sertifikaya taşındı)
 export interface UnifiedCertificate {
-  id: number
   created_at: string
   given: string
   date: string
@@ -62,172 +38,46 @@ export interface UnifiedCertificate {
   type: 'pdf' | 'standard'
 }
 
-// PDF'li sertifika doğrulama fonksiyonu
-export async function verifyCertificatePDF(uid: string) {
-  try {
-    const { data, error } = await supabase
-      .from('cert_pdf')
-      .select('*')
-      .eq('uid', uid)
-      .single()
-
-    if (error) {
-      throw error
-    }
-
-    return {
-      success: true,
-      certificate: data as CertificatePDF,
-      type: 'pdf' as const
-    }
-  } catch (error) {
-    return {
-      success: false,
-      error: 'PDF sertifikası bulunamadı veya geçersiz'
-    }
-  }
+interface VerifiedCertificate {
+  kod: string
+  alici: string
+  baslik: string | null
+  veren: string | null
+  tarih: string | null
+  olusturma: string | null
 }
 
-// PDF'siz sertifika doğrulama fonksiyonu
-export async function verifyCertificateStandard(fileId: string) {
-  try {
-    const { data, error } = await supabase
-      .from('cert')
-      .select('*')
-      .eq('file_id', fileId)
-      .single()
+const NOT_FOUND = { success: false as const, error: 'Sertifika bulunamadı veya geçersiz' }
 
-    if (error) {
-      throw error
-    }
-
-    return {
-      success: true,
-      certificate: data as Certificate,
-      type: 'standard' as const
-    }
-  } catch (error) {
-    return {
-      success: false,
-      error: 'Standart sertifika bulunamadı veya geçersiz'
-    }
-  }
-}
-
-// Birleşik sertifika doğrulama fonksiyonu
+// Sertifika doğrulama: sertifika tablosu herkese kapalıdır; dogrula_sertifika işlevi yalnız kodu bilinen tek
+// sertifikayı döner (liste vermez, yükleyen e-postasını göstermez).
 export async function verifyCertificateUnified(identifier: string) {
-  // Önce PDF sertifikalarında ara (uid ile)
-  const pdfResult = await verifyCertificatePDF(identifier)
-  if (pdfResult.success) {
-    const cert = pdfResult.certificate as CertificatePDF
-    return {
-      success: true,
-      certificate: {
-        id: cert.id,
-        created_at: cert.created_at,
-        given: cert.given,
-        date: cert.date,
-        cert_name: cert.cert_name,
-        pdf_link: cert.pdf_link,
-        from: cert.from,
-        uid: cert.uid,
-        type: 'pdf' as const
-      } as UnifiedCertificate
-    }
+  const code = identifier.trim()
+  if (!/^[A-Za-z0-9_-]{3,64}$/.test(code)) return NOT_FOUND
+
+  const credentialError = checkCredentials()
+  if (credentialError) return credentialError
+
+  const { data, error } = await supabase.rpc('dogrula_sertifika', { aranan: code })
+  if (error) {
+    console.error('Sertifika doğrulanırken hata oluştu:', error.message)
+    return { success: false as const, error: 'Sertifika şu anda doğrulanamıyor, lütfen biraz sonra tekrar deneyin' }
   }
 
-  // PDF bulunamazsa standart sertifikalarda ara (file_id ile)
-  const standardResult = await verifyCertificateStandard(identifier)
-  if (standardResult.success) {
-    const cert = standardResult.certificate as Certificate
-    return {
-      success: true,
-      certificate: {
-        id: cert.id,
-        created_at: cert.created_at,
-        given: cert.given,
-        date: cert.date,
-        head: cert.head,
-        creator: cert.creator,
-        file_id: cert.file_id,
-        type: 'standard' as const
-      } as UnifiedCertificate
-    }
-  }
-
-  // Eğer identifier sayısal ise, ID ile arama yap (eski sistem entegrasyonu için)
-  // if (/^\d+$/.test(identifier)) {
-  //   const idResult = await verifyCertificateById(parseInt(identifier))
-  //   if (idResult.success) {
-  //     return idResult
-  //   }
-  // }
+  const cert = (data as VerifiedCertificate[] | null)?.[0]
+  if (!cert) return NOT_FOUND
 
   return {
-    success: false,
-    error: 'Sertifika bulunamadı veya geçersiz'
-  }
-}
-
-// ID ile sertifika doğrulama fonksiyonu (eski sistem entegrasyonu için)
-export async function verifyCertificateById(id: number) {
-  try {
-    // Önce PDF sertifikalarında ara
-    const { data: pdfData, error: pdfError } = await supabase
-      .from('cert_pdf')
-      .select('*')
-      .eq('id', id)
-      .single()
-
-    if (!pdfError && pdfData) {
-      return {
-        success: true,
-        certificate: {
-          id: pdfData.id,
-          created_at: pdfData.created_at,
-          given: pdfData.given,
-          date: pdfData.date,
-          cert_name: pdfData.cert_name,
-          pdf_link: pdfData.pdf_link,
-          from: pdfData.from,
-          uid: pdfData.uid,
-          type: 'pdf' as const
-        } as UnifiedCertificate
-      }
-    }
-
-    // PDF bulunamazsa standart sertifikalarda ara
-    const { data: standardData, error: standardError } = await supabase
-      .from('cert')
-      .select('*')
-      .eq('id', id)
-      .single()
-
-    if (!standardError && standardData) {
-      return {
-        success: true,
-        certificate: {
-          id: standardData.id,
-          created_at: standardData.created_at,
-          given: standardData.given,
-          date: standardData.date,
-          head: standardData.head,
-          creator: standardData.creator,
-          file_id: standardData.file_id,
-          type: 'standard' as const
-        } as UnifiedCertificate
-      }
-    }
-
-    return {
-      success: false,
-      error: 'Sertifika bulunamadı'
-    }
-  } catch (error) {
-    return {
-      success: false,
-      error: 'Sertifika aranırken hata oluştu'
-    }
+    success: true as const,
+    certificate: {
+      created_at: cert.olusturma ?? '',
+      given: cert.alici,
+      date: cert.tarih ?? '',
+      head: cert.baslik ?? undefined,
+      creator: cert.veren ?? undefined,
+      file_id: cert.kod,
+      type: 'standard' as const,
+    } satisfies UnifiedCertificate,
   }
 }
 
