@@ -7,10 +7,7 @@ import StructuredData from "@/components/StructuredData.astro"
 import Footer from "@/components/Footer.astro"
 import OfficialNewsSection from "@/components/OfficialNewsSection.astro"
 import Button from "@/components/ui/Button.astro"
-import Card from "@/components/ui/Card.astro"
-import CardContent from "@/components/ui/CardContent.astro"
-import CardHeader from "@/components/ui/CardHeader.astro"
-import CardTitle from "@/components/ui/CardTitle.astro"
+import ProjectSites from "@/components/ProjectSites.astro"
 import InstagramFeed from "@/components/InstagramFeed.astro"
 ---
 
@@ -52,136 +49,7 @@ import InstagramFeed from "@/components/InstagramFeed.astro"
       </section>
     </OfficialNewsSection>
     
-    {/* Other Websites Section */}
-    <section class="w-full py-12 md:py-24 bg-background">
-      <div class="container max-w-7xl mx-auto px-4 md:px-6">
-        <div class="flex flex-col items-center justify-center space-y-6 text-center">
-          <div class="space-y-4 max-w-4xl">
-            <h2 class="text-3xl font-bold tracking-tighter sm:text-4xl">
-              Diğer Websitelerimiz
-            </h2>
-            <p class="max-w-3xl mx-auto text-muted-foreground text-lg md:text-xl">
-              Okulumuzun farklı alanlardaki projelerini ve etkinliklerini keşfedin.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 w-full max-w-4xl">
-            <Card class="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle class="text-xl text-center">
-                  Geleceğin Yazarları
-                </CardTitle>
-              </CardHeader>
-              <CardContent class="text-center">
-                <p class="text-muted-foreground mb-4">
-                  Nevzat Ayaz Anadolu Lisesi Geleceğin Yazarları Edebiyat Topluluğu
-                </p>
-                <Button href="https://edebiyat.naal.org.tr" target="_blank" rel="noopener noreferrer" variant="outline" class="w-full">
-                    edebiyat.naal.org.tr
-                  </Button>
-              </CardContent>
-            </Card>
-
-            <Card class="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle class="text-xl text-center">
-                  Hackathon Turnuvası
-                </CardTitle>
-              </CardHeader>
-              <CardContent class="text-center">
-                <p class="text-muted-foreground mb-4">
-                  Nevzat Ayaz Anadolu Lisesi Hackathon Turnuvası
-                </p>
-                <Button href="https://hack.naal.org.tr" target="_blank" rel="noopener noreferrer" variant="outline" class="w-full">
-                    hack.naal.org.tr
-                  </Button>
-              </CardContent>
-            </Card>
-
-            <Card class="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle class="text-xl text-center">
-                  Fen Bilimleri Çalıştayı
-                </CardTitle>
-              </CardHeader>
-              <CardContent class="text-center">
-                <p class="text-muted-foreground mb-4">
-                  Nevzat Ayaz Anadolu Lisesi Fen Bilimleri Çalıştayı
-                </p>
-                <Button href="https://fbc.naal.org.tr" target="_blank" rel="noopener noreferrer" variant="outline" class="w-full">
-                    fbc.naal.org.tr
-                  </Button>
-              </CardContent>
-            </Card>
-
-            <Card class="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle class="text-xl text-center">
-                  Bilim Kulübü
-                </CardTitle>
-              </CardHeader>
-              <CardContent class="text-center">
-                <p class="text-muted-foreground mb-4">
-                  Nevzat Ayaz Anadolu Lisesi Bilim Kulübü
-                </p>
-                <Button href="https://bilim.naal.org.tr" target="_blank" rel="noopener noreferrer" variant="outline" class="w-full">
-                    bilim.naal.org.tr
-                  </Button>
-              </CardContent>
-            </Card>
-
-            <Card class="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle class="text-xl text-center">
-                  C.L.E.A.R. Erasmus+ Projesi
-                </CardTitle>
-              </CardHeader>
-              <CardContent class="text-center">
-                <p class="text-muted-foreground mb-4">
-                  Nevzat Ayaz Anadolu Lisesi C.L.E.A.R. Erasmus+ Projesi
-                </p>
-                <Button href="https://clear.naal.org.tr" target="_blank" rel="noopener noreferrer" variant="outline" class="w-full">
-                    clear.naal.org.tr
-                  </Button>
-              </CardContent>
-            </Card>
-
-            <Card class="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle class="text-xl text-center">
-                  Aralık
-                </CardTitle>
-              </CardHeader>
-              <CardContent class="text-center">
-                <p class="text-muted-foreground mb-4">
-                  Bitişik mi, ayrı mı? TDK yazım kılavuzuna dayalı yazım rehberi
-                </p>
-                <Button href="https://aralik.naal.org.tr" target="_blank" rel="noopener noreferrer" variant="outline" class="w-full">
-                    aralik.naal.org.tr
-                  </Button>
-              </CardContent>
-            </Card>
-
-          </div>
-
-          <Card class="hover:shadow-lg transition-shadow duration-300 w-full max-w-4xl mt-6">
-            <CardHeader>
-              <CardTitle class="text-xl text-center">
-                Teknoloji Kulübü
-              </CardTitle>
-            </CardHeader>
-            <CardContent class="text-center">
-              <p class="text-muted-foreground mb-4">
-                Nevzat Ayaz Anadolu Lisesi Teknoloji Kulübü
-              </p>
-              <Button href="https://tech.naal.org.tr" target="_blank" rel="noopener noreferrer" variant="outline" class="w-full">
-                  tech.naal.org.tr
-                </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </section>
+    <ProjectSites />
 
     {/* Certificate Verification Section */}
     <section class="w-full py-12 md:py-24 bg-muted">

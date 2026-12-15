@@ -1,0 +1,188 @@
+---
+import { Image } from "astro:assets"
+import Arrow from "heroicons/24/outline/arrow-up-right.svg"
+import cover from "@/assets/sites/kapak.webp"
+import hack from "@/assets/sites/logo_text.png"
+import science from "@/assets/sites/naalbilim.webp"
+import clear from "@/assets/sites/clear-logo.webp"
+import tech from "@/assets/sites/tech.jpg"
+
+const sites = [
+  { id: "edebiyat", title: "Geleceğin Yazarları", description: "Öğrencilerimizin kaleminden şiirler, öyküler ve denemeler.", image: cover },
+  { id: "hack", title: "Hackathon Turnuvası", description: "48 saatlik yazılım maratonunun programı ve katılım koşulları.", image: hack },
+  { id: "fbc", title: "Fen Bilimleri Çalıştayı", description: "Sekiz bilim dalında atölyeler, komiteler ve çalıştay programı." },
+  { id: "bilim", title: "Bilim Kulübü", description: "Kulüp etkinlikleri, etkileşimli çizimler ve NAAL Bilim dergisi.", image: science },
+  { id: "clear", title: "C.L.E.A.R. Erasmus+ Projesi", description: "Medya okuryazarlığı ve dijital etik üzerine uluslararası öğrenci projesi.", image: clear },
+  { id: "aralik", title: "Aralık", description: "Bitişik mi, ayrı mı? TDK kurallarına dayalı yazım rehberi." },
+  { id: "tech", title: "Teknoloji Kulübü", description: "Kulüp çalışmaları, üyelik ve Hack Club topluluğu.", image: tech },
+]
+---
+
+<section id="projeler" class="bg-background px-4 py-12 md:py-24 scroll-mt-12">
+  <div class="mx-auto max-w-4xl">
+    <div class="text-center space-y-4 mb-7">
+      <h2 class="text-3xl font-bold tracking-tighter sm:text-4xl">Diğer Web Sitelerimiz</h2>
+      <p class="text-muted-foreground text-lg md:text-xl">Okulumuzun farklı alanlardaki projelerini ve etkinliklerini keşfedin.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4 md:gap-5">
+      {sites.map(({ id, title, description, image }) => (
+        <a class:list={["project rounded-xl border shadow-sm transition-colors", id]}
+          href={`https://${id}.naal.org.tr`} target="_blank" rel="noopener noreferrer">
+          <h3 class="font-semibold text-xl tracking-tight">{title}</h3>
+          <p class="text-sm leading-relaxed text-neutral-600 mt-2 mb-5">{description}</p>
+          <span class="inline-flex items-center gap-1.5 font-medium text-sm mt-auto">
+            {id}.naal.org.tr <Arrow class="size-4" aria-hidden="true" />
+          </span>
+          <div class="art" aria-hidden="true">
+            {image && <Image src={image} width={id === "tech" ? 512 : 320} alt="" />}
+            {id === "aralik" && (
+              <svg viewBox="-4 -2 39 33" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path class="left-page" d="M1 1h8.5L13.5 5v15.5H1z M9.5 1v4h4"/>
+                <path class="right-page" d="M17.5 1H30v19.5H17.5z"/>
+                <path class="mark" stroke="oklch(0.62 0.14 55)" pathLength="1" d="M11.5 25q4 3 8 0"/>
+              </svg>
+            )}
+            {id === "bilim" && (
+              <svg class="absolute inset-0 w-full" viewBox="0 0 864 630">
+                <g fill="none" stroke="white" stroke-width="5">
+                  <circle cx="318" cy="290" r="8"/>
+                  <circle cx="337" cy="298" r="11"/>
+                  <circle cx="405" cy="280" r="9"/>
+                  <circle cx="432" cy="284" r="6"/>
+                </g>
+                <g class="electrons" stroke="white" stroke-width="4">
+                  <circle cx="527" cy="229" r="10" fill="deepskyblue"/>
+                  <circle cx="617" cy="227" r="10" fill="coral"/>
+                </g>
+              </svg>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .project {
+    --ink: oklch(0.31 0.025 255);
+    color: var(--ink);
+    background: color-mix(in srgb, var(--paper, var(--ink)) 5%, white);
+    border-color: color-mix(in srgb, var(--ink) 15%, white);
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    position: relative;
+    padding: 1.4rem 8.5rem 1.4rem 1.5rem;
+  }
+  .project:is(:hover, :focus-visible) { border-color: var(--ink); }
+  .project:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 4px; }
+  .art {
+    position: absolute;
+    right: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6.6rem;
+    mix-blend-mode: multiply;
+  }
+  .edebiyat { --ink: oklch(0.36 0.11 255); --paper: oklch(0.72 0.13 85); }
+  .edebiyat h3 { font: bold 1.48rem/1.2 Georgia, serif; }
+  .edebiyat .art { width: 5.2rem; right: 1.8rem; rotate: 6deg; transform-origin: top; box-shadow: 0 4px 8px #0002; }
+  .hack { --ink: oklch(0.35 0.15 240); }
+  .hack .art { transform: translateY(-50%) scale(1.24); rotate: -6deg; transform-origin: center; }
+  .hack span { font-family: ui-monospace, monospace; }
+  .fbc { --ink: oklch(0.35 0.095 298); }
+  .fbc .art {
+    aspect-ratio: 174 / 50;
+    background: linear-gradient(110deg, currentColor 40%, oklch(0.59 0.19 300), currentColor 60%) 100% / 300% 100%;
+    /* 2023 çalıştayının yazı logosundan yeniden çizildi. */
+    mask: url("../assets/sites/fbc.svg") right center / auto 100% no-repeat;
+  }
+  .bilim { --ink: oklch(0.4 0.08 155); }
+  .bilim .art { scale: 1.14; transform-origin: top; }
+  @media (prefers-reduced-motion: no-preference) {
+    .project .art, .project .art::before, .project .art::after, .project span svg {
+      transition: rotate .35s ease, scale .35s ease, translate .35s ease, opacity .25s ease;
+    }
+    .project:is(:hover, :focus-visible, :active) span svg { translate: 2px -2px; }
+    .edebiyat:is(:hover, :focus-visible, :active) .art { rotate: -3deg; scale: 1.08; }
+    .hack:is(:hover, :focus-visible, :active) .art { rotate: 0deg; }
+    .hack .art::after {
+      content: "";
+      position: absolute;
+      bottom: 10%;
+      left: 45%;
+      width: 11%;
+      height: 3px;
+      background: oklch(0.7 0.15 60);
+      opacity: 0;
+    }
+    .hack:is(:hover, :focus-visible, :active) .art::after { animation: cursor .85s steps(2) infinite; }
+    .clear .art::before, .clear .art::after {
+      content: "";
+      position: absolute;
+      width: 14%;
+      aspect-ratio: 1;
+      top: 5%;
+      right: 0;
+      background: oklch(0.79 0.16 85);
+      clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+      scale: 0;
+    }
+    .clear .art::after { top: 80%; left: 2%; transition-delay: .1s; }
+    .clear:is(:hover, :focus-visible, :active) .art::before,
+    .clear:is(:hover, :focus-visible, :active) .art::after { scale: 1.25; rotate: 90deg; }
+    .tech .art::after {
+      content: "";
+      position: absolute;
+      inset: 5% 20% 35%;
+      border-radius: 50%;
+      box-shadow: inset 0 0 12px oklch(0.68 0.18 295);
+      opacity: 0;
+    }
+    .tech:is(:hover, :focus-visible, :active) .art::after { animation: signal 1.6s ease-out infinite; }
+    .bilim svg > g:first-child circle { animation: bubble 2.3s ease-out var(--delay, 0s) infinite both; }
+    .bilim circle:nth-child(2) { --delay: .5s; }
+    .bilim circle:nth-child(3) { --delay: 1s; }
+    .bilim circle:nth-child(4) { --delay: 1.5s; }
+    .electrons { transform-origin: 572px 228px; animation: orbit 3s linear infinite; }
+    .left-page { animation: separate 4s ease-in-out infinite; }
+    .right-page { animation: separate 4s ease-in-out infinite; --shift: 3px; }
+    .mark { stroke-dasharray: 1; animation: join 4s ease-in-out infinite; }
+    .fbc .art { animation: reveal 6s ease-in-out infinite; }
+  }
+  @keyframes cursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes signal {
+    from { scale: .25; opacity: 1; }
+    to { scale: 1.25; opacity: 0; }
+  }
+  @keyframes bubble {
+    0%, 100% { opacity: 0; }
+    25% { opacity: 1; }
+    90%, 100% { transform: translateY(-116px); }
+  }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes separate {
+    25%, 45% { transform: translateX(var(--shift, -3px)); }
+    65%, 100% { transform: translateX(0); }
+  }
+  @keyframes join {
+    20%, 54% { stroke-dashoffset: 1; }
+    75%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes reveal {
+    0%, 65% { background-position: 100%; }
+    100% { background-position: 0%; }
+  }
+  .clear { --ink: oklch(0.38 0.16 262); }
+  .aralik { --ink: oklch(0.42 0.07 232); }
+  .aralik .art { width: 5.5rem; right: 1.75rem; }
+  .tech { grid-column: 1 / -1; --ink: oklch(0.31 0.1 293); }
+  .tech .art { overflow: hidden; aspect-ratio: 1; }
+  .tech img { transform: scale(1.9); }
+  @media (max-width: 420px), (min-width: 768px) and (max-width: 860px) {
+    .project { padding: 1.15rem 6.5rem 1.15rem 1.15rem; }
+    .project .art { width: 5rem; right: .8rem; }
+    .edebiyat .art { width: 3.9rem; right: 1.35rem; }
+  }
+</style>
