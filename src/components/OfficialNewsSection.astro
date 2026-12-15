@@ -11,6 +11,8 @@ interface OfficialNews {
   url: string
   kaynak: string
   yayinTarihi: string
+  resim: string | null
+  resimler?: string[]
 }
 
 interface NewsResponse {
@@ -49,31 +51,46 @@ try {
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {news.map((item) => (
-        <Card class="hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
-          <CardHeader class="pb-3">
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <span class="text-xs font-medium text-muted-foreground px-2 py-1 rounded-full" style={{ backgroundColor: '#cbebf7', color: '#226882' }}>
-                Resmi Haber
-              </span>
-            </div>
-            <CardTitle class="text-lg leading-tight line-clamp-3">
-              {item.baslik}
-            </CardTitle>
-          </CardHeader>
-          <CardContent class="pt-0 mt-auto">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-muted-foreground">
-                {item.kaynak}
-              </span>
-              <Button href={item.url} target="_blank" rel="noopener noreferrer" variant="outline" size="sm" class="gap-1">
-                Devamını Oku
-                <ArrowTopRightOnSquareIcon class="h-3 w-3" />
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
+      {news.map((item) => {
+        const cover = item.resim || item.resimler?.[0]
+        return (
+          <Card class="overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
+            {cover && (
+              <a href={item.url} target="_blank" rel="noopener noreferrer" class="group block overflow-hidden bg-muted">
+                <img
+                  src={cover}
+                  alt={item.baslik}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-video w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+                  onerror="this.parentElement.remove()"
+                />
+              </a>
+            )}
+            <CardHeader class="pb-3">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="text-xs font-medium text-muted-foreground px-2 py-1 rounded-full" style={{ backgroundColor: '#cbebf7', color: '#226882' }}>
+                  Resmi Haber
+                </span>
+              </div>
+              <CardTitle class="text-lg leading-tight">
+                {item.baslik}
+              </CardTitle>
+            </CardHeader>
+            <CardContent class="pt-0 mt-auto">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-muted-foreground">
+                  {item.kaynak}
+                </span>
+                <Button href={item.url} target="_blank" rel="noopener noreferrer" variant="outline" size="sm" class="gap-1">
+                  Devamını Oku
+                  <ArrowTopRightOnSquareIcon class="h-3 w-3" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )
+      })}
     </div>
 
     {news.length === 0 && (
